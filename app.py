@@ -10,6 +10,7 @@ import numpy as np
 from PIL import Image, ImageDraw, ImageFont
 
 from llm import generate
+from stickman_engine import add_stickman_tab
 
 WIDTH, HEIGHT = 960, 540
 FPS = 12
@@ -130,21 +131,24 @@ def create_video(fiction, scene_count, mood):
 
 with gr.Blocks(title="AI Video") as demo:
     gr.Markdown("# AI Video\nCreate a downloadable mystery/thriller MP4 animatic from fiction.")
-    fiction = gr.Textbox(label="Fiction or premise", lines=12)
-    with gr.Row():
-        scenes = gr.Slider(3,8,value=5,step=1,label="Scene count")
-        mood = gr.Dropdown(["Rainy neo-noir","Gothic suspense","Small-town mystery","Cold psychological thriller","Vintage detective film"],value="Rainy neo-noir")
-    button = gr.Button("Create mystery video",variant="primary")
-    video = gr.Video(label="Mystery video",format="mp4")
-    storyboard = gr.Textbox(label="Storyboard",lines=12)
+    with gr.Tab("Mystery Video"):
+        fiction = gr.Textbox(label="Fiction or premise", lines=12)
+        with gr.Row():
+            scenes = gr.Slider(3,8,value=5,step=1,label="Scene count")
+            mood = gr.Dropdown(["Rainy neo-noir","Gothic suspense","Small-town mystery","Cold psychological thriller","Vintage detective film"],value="Rainy neo-noir")
+        button = gr.Button("Create mystery video",variant="primary")
+        video = gr.Video(label="Mystery video",format="mp4")
+        storyboard = gr.Textbox(label="Storyboard",lines=12)
 
-    def run(fiction_text, scene_count, mood_name):
-        try:
-            return create_video(fiction_text, scene_count, mood_name)
-        except Exception as exc:
-            return None, f"Error: {exc}"
+        def run(fiction_text, scene_count, mood_name):
+            try:
+                return create_video(fiction_text, scene_count, mood_name)
+            except Exception as exc:
+                return None, f"Error: {exc}"
 
-    button.click(run,[fiction,scenes,mood],[video,storyboard])
+        button.click(run,[fiction,scenes,mood],[video,storyboard])
+
+    add_stickman_tab()
 
 if __name__ == "__main__":
     demo.launch(server_name="0.0.0.0", server_port=int(os.environ.get("PORT", "7860")))
