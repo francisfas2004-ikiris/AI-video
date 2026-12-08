@@ -11,14 +11,12 @@ python_version: 3.11
 
 # AI Video
 
-Paste a mystery or thriller premise, choose the mood and scene count, and create a downloadable MP4 storyboard animatic.
+Create a mystery animatic, generate Stickman Explainer Engine production prompts, or assemble story-matched Pexels stock footage into an MP4. The **Pexels + Audacity** tab turns a pasted story/script into short scene queries, searches Pexels, and renders the selected footage into one MP4. Record narration in Audacity and upload a WAV/MP3 export to combine it with the video; narration text is also returned for editing.
 
-## Deploy on Render
+## Hugging Face Space setup
 
-1. Sign in to Render and choose **New → Blueprint**.
-2. Connect this GitHub repository: `francisfas2004-ikiris/AI-video`.
-3. Render reads `render.yaml`; review the `ai-video` web service and create it.
-4. Add your `GROQ_API_KEY` when prompted (or in the service's **Environment** settings), then deploy.
-5. Open the Render URL once the deployment is live.
+Add `GROQ_API_KEY` and `PEXELS_API_KEY` under Space **Settings → Variables and secrets**. Keep both keys secret. Pexels footage search and downloads are subject to Pexels' API limits and license. The app includes source credits for each selected clip.
 
-The API key is configured as a secret and is not stored in this repository. Video generation uses the Groq API for the storyboard and renders an illustrated animatic locally; it is not photorealistic footage.
+## Render deployment
+
+Connect this repository as a Render Blueprint, set both API keys as secrets, and deploy. Existing Mystery Video and Stickman Explainer Engine tabs remain available.
