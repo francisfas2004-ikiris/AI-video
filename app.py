@@ -40,8 +40,8 @@ FICTION:
     cleaned = []
     for scene in scenes:
         cleaned.append({
-            "title": str(scene.get("title", "The Clue") )[:80],
-            "visual": str(scene.get("visual", "A shadowed mystery scene") )[:400],
+            "title": str(scene.get("title", "The Clue"))[:80],
+            "visual": str(scene.get("visual", "A shadowed mystery scene"))[:400],
             "narration": str(scene.get("narration", "The truth is closer than it seems."))[:500],
         })
     return cleaned
@@ -147,4 +147,4 @@ with gr.Blocks(title="AI Video") as demo:
     button.click(run,[fiction,scenes,mood],[video,storyboard])
 
 if __name__ == "__main__":
-    demo.launch()
+    demo.launch(server_name="0.0.0.0", server_port=int(os.environ.get("PORT", "7860")))
