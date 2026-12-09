@@ -1,22 +1,22 @@
 ---
-title: AI Video
+title: Stickframe Storyboard Studio
 emoji: 🎬
-colorFrom: red
-colorTo: purple
-sdk: gradio
-sdk_version: 5.0.0
-app_file: app.py
-python_version: 3.11
+colorFrom: gray
+colorTo: yellow
+sdk: static
+pinned: false
 ---
 
-# AI Video
+# Stickframe Storyboard Studio
 
-Create a mystery animatic, generate Stickman Explainer Engine production prompts, or assemble story-matched Pexels stock footage into an MP4. The **Pexels + Audacity** tab turns a pasted story/script into short scene queries, searches Pexels, and renders the selected footage into one MP4. Record narration in Audacity and upload a WAV/MP3 export to combine it with the video; narration text is also returned for editing.
+A browser-only stickman storyline planner. Enter a premise to create a scene-by-scene narration and visual prompt pack, preview a simple stickman scene card, then copy or download the plan.
 
-## Hugging Face Space setup
+## Run locally
 
-Add `GROQ_API_KEY` and `PEXELS_API_KEY` under Space **Settings → Variables and secrets**. Keep both keys secret. Pexels footage search and downloads are subject to Pexels' API limits and license. The app includes source credits for each selected clip.
+Open `index.html` in a modern browser. No build step, API key, or server is required.
 
-## Render deployment
+## Hugging Face Spaces
 
-Connect this repository as a Render Blueprint, set both API keys as secrets, and deploy. Existing Mystery Video and Stickman Explainer Engine tabs remain available.
+This branch is configured as a **Static** Space. The app is the root `index.html`. To publish it, create a Hugging Face Space with the Static SDK and connect this repository/branch, or upload these files to a Static Space.
+
+This frontend generates prompts locally; it does not call an AI model or render/export a video.

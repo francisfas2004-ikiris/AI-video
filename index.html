@@ -1,0 +1,76 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#101114">
+  <meta name="description" content="Turn a stickman story into a simple storyboard and animation prompt pack.">
+  <title>Stickframe — Storyboard Studio</title>
+  <style>
+    :root{color-scheme:dark;--bg:#101114;--panel:#191a1f;--panel2:#202127;--ink:#f2efe9;--muted:#a3a2a0;--accent:#f0b65b;--line:#34353b;--green:#a6c5a1}
+    *{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at 70% -15%,#34302a 0,transparent 42%),var(--bg);color:var(--ink);font:16px/1.55 ui-sans-serif,system-ui,-apple-system,Segoe UI,sans-serif}
+    .wrap{width:min(1120px,calc(100% - 36px));margin:auto}.top{padding:27px 0;border-bottom:1px solid var(--line);display:flex;justify-content:space-between;align-items:center}.brand{font-weight:800;letter-spacing:.03em}.brand span{color:var(--accent)}.tag{color:var(--muted);font-size:.88rem}
+    header{padding:55px 0 34px;max-width:760px} .eyebrow{color:var(--accent);font-size:.78rem;text-transform:uppercase;letter-spacing:.17em;font-weight:800}h1{font-size:clamp(2.4rem,6vw,4.7rem);line-height:1.04;letter-spacing:-.055em;margin:12px 0 18px}header p{font-size:1.1rem;color:#c5c2bc;max-width:670px}
+    .layout{display:grid;grid-template-columns:minmax(0, .9fr) minmax(0,1.1fr);gap:22px;align-items:start;padding-bottom:50px}.panel{background:rgba(25,26,31,.94);border:1px solid var(--line);border-radius:16px;padding:22px;box-shadow:0 12px 40px #0002}h2{font-size:1.1rem;margin:0 0 7px}.hint{margin:0 0 18px;color:var(--muted);font-size:.9rem}
+    label{display:block;font-weight:650;font-size:.9rem;margin:15px 0 7px}textarea,select,input{font:inherit;color:var(--ink);background:#111216;border:1px solid #41424a;border-radius:9px;padding:11px 12px;width:100%;outline:none}textarea:focus,select:focus,input:focus{border-color:var(--accent);box-shadow:0 0 0 3px #f0b65b22}textarea{resize:vertical;min-height:180px}.row{display:grid;grid-template-columns:1fr 1fr;gap:12px}.btns{display:flex;gap:10px;flex-wrap:wrap;margin-top:18px}button{border:0;border-radius:9px;padding:11px 16px;font:700 .95rem inherit;cursor:pointer}.primary{background:var(--accent);color:#20180e}.secondary{background:var(--panel2);color:var(--ink);border:1px solid var(--line)}button:hover{filter:brightness(1.08)}
+    .notice{font-size:.82rem;color:#c6c1b6;background:#24231f;padding:11px 12px;border-radius:9px;margin-top:16px}.empty{color:var(--muted);padding:30px 12px;text-align:center;border:1px dashed #45464c;border-radius:12px}.results-head{display:flex;justify-content:space-between;gap:10px;align-items:center;margin-bottom:15px}.results-head h2{margin:0}.cards{display:grid;gap:12px}.scene{border:1px solid var(--line);background:#15161a;border-radius:12px;overflow:hidden}.scene-top{height:138px;position:relative;background:linear-gradient(180deg,#38352e,#20242a 70%,#16171a);display:flex;align-items:center;justify-content:center}.moon{position:absolute;width:42px;height:42px;border-radius:50%;background:#dfbd82;right:17%;top:19%;box-shadow:0 0 34px #dfbd8240}.horizon{position:absolute;bottom:0;left:0;right:0;height:35%;background:linear-gradient(145deg,transparent 18%,#15171a 19% 34%,transparent 35%),linear-gradient(25deg,#111317 0 45%,transparent 46%)}.figure{height:90px;width:56px;position:relative;z-index:1;transform:translateY(12px)}.head{position:absolute;width:25px;height:25px;border:3px solid #e8e3d8;border-radius:50%;left:16px;top:0;background:#d9d4cb}.bodyline{position:absolute;width:3px;height:37px;top:25px;left:27px;background:#e8e3d8}.arm,.leg{height:3px;background:#e8e3d8;position:absolute;transform-origin:left center;border-radius:4px}.arm{width:26px;left:27px;top:37px;transform:rotate(-25deg)}.arm.left{left:27px;transform:rotate(205deg)}.leg{width:30px;left:27px;top:59px;transform:rotate(55deg)}.leg.left{transform:rotate(125deg)}.scene-content{padding:13px 15px 15px}.scene-title{font-weight:750}.scene-narration{color:#d0cdc7;margin:5px 0 10px}.prompt{font-size:.85rem;color:var(--muted);border-top:1px solid var(--line);padding-top:10px}.foot{border-top:1px solid var(--line);padding:20px 0 32px;color:var(--muted);font-size:.82rem}.status{color:var(--green);font-size:.88rem;min-height:1.4em;margin-top:10px}
+    @media(max-width:780px){.layout{grid-template-columns:1fr}header{padding-top:38px}.top .tag{display:none}}@media(prefers-reduced-motion:no-preference){.panel{animation:appear .35s ease-out}@keyframes appear{from{opacity:.5;transform:translateY(5px)}to{opacity:1;transform:none}}}
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <nav class="top" aria-label="Main"><div class="brand">STICK<span>FRAME</span></div><div class="tag">A tiny studio for illustrated stories</div></nav>
+    <header><div class="eyebrow">Stickman story → storyboard</div><h1>Give your story<br>its first frame.</h1><p>Shape a short stickman storyline into a scene-by-scene narration and visual prompt pack. Start with a premise, tune the format, then copy or download your plan.</p></header>
+    <main class="layout">
+      <section class="panel" aria-labelledby="setup-title"><h2 id="setup-title">Build a story plan</h2><p class="hint">Your story stays in this browser. No sign-in or API key needed.</p>
+        <label for="story">Storyline or premise</label><textarea id="story" maxlength="5000" placeholder="A lonely night-shift guard notices that one shadow in the museum moves only when nobody is watching...">A curious stickman finds a tiny glowing key beneath a streetlamp. Following a trail of paper stars, they reach an abandoned observatory. Inside, a quiet machine is counting down to sunrise. The stickman must decide whether to turn the key before the last star disappears.</textarea>
+        <div class="row"><div><label for="count">Number of scenes</label><select id="count"><option>4</option><option selected>6</option><option>8</option></select></div><div><label for="aspect">Video format</label><select id="aspect"><option value="16:9">16:9 — Landscape</option><option value="9:16">9:16 — Vertical</option><option value="1:1">1:1 — Square</option></select></div></div>
+        <label for="style">Mood</label><select id="style"><option>Melancholy, hand-inked mystery</option><option>Warm and whimsical adventure</option><option>Quiet, atmospheric suspense</option><option>Hopeful and cinematic</option></select>
+        <div class="btns"><button class="primary" id="generate">Make storyboard</button><button class="secondary" id="example">Use example story</button></div><div id="status" class="status" role="status" aria-live="polite"></div>
+        <div class="notice"><strong>What this does:</strong> creates an editable storyboard and reusable visual prompts locally. It does not generate AI art, voice, or a finished video.</div>
+      </section>
+      <section class="panel" aria-labelledby="results-title"><div class="results-head"><div><h2 id="results-title">Your storyboard</h2><p class="hint" id="summary" style="margin:4px 0 0">Your scenes will appear here.</p></div><div class="btns" style="margin:0"><button class="secondary" id="copy" disabled>Copy</button><button class="secondary" id="download" disabled>Download .txt</button></div></div><div id="results" class="empty">Add a premise and choose <strong>Make storyboard</strong> to begin.</div></section>
+    </main>
+    <footer class="foot">Made for story-first stickman animation planning. Review factual details and licensing before publishing a real-world story.</footer>
+  </div>
+<script>
+(() => {
+  const $ = id => document.getElementById(id);
+  const example = 'A curious stickman finds a tiny glowing key beneath a streetlamp. Following a trail of paper stars, they reach an abandoned observatory. Inside, a quiet machine is counting down to sunrise. The stickman must decide whether to turn the key before the last star disappears.';
+  let scenes = [];
+  const esc = value => String(value).replace(/[&<>"']/g, char => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[char]));
+  function splitStory(text, count) {
+    const chunks = text.trim().split(/(?<=[.!?])\s+/).filter(Boolean);
+    if (!chunks.length) return [];
+    if (chunks.length >= count) {
+      return Array.from({length:count}, (_, i) => chunks.slice(Math.floor(i*chunks.length/count), Math.floor((i+1)*chunks.length/count)).join(' '));
+    }
+    const words = text.trim().split(/\s+/); const groups = Array.from({length:count},()=>[]);
+    words.forEach((word,i)=>groups[Math.min(count-1,Math.floor(i*count/words.length))].push(word));
+    return groups.map(group=>group.join(' ')).filter(Boolean);
+  }
+  function titleFor(text, index) {
+    const clean = text.replace(/[.!?].*$/,'').replace(/^(and|but|then|so|because)\s+/i,'').trim();
+    const words = clean.split(/\s+/).slice(0,6).join(' ');
+    return words ? words.charAt(0).toUpperCase()+words.slice(1) : `Scene ${index+1}`;
+  }
+  function render() {
+    const count = Number($('count').value), aspect = $('aspect').value, mood = $('style').value;
+    const beats = splitStory($('story').value, count);
+    if (!beats.length) { $('status').textContent='Enter a storyline first.'; return; }
+    scenes = beats.map((beat,i)=>({title:titleFor(beat,i), narration:beat, prompt:`${aspect} hand-inked 2D stickman animation. One simple stickman with a round white head and consistent dark clothing. ${beat} Mood: ${mood}. Minimal geometric background, muted colors, pencil-paper texture, clear readable silhouette. Keep the character design consistent; no text, logos, or extra characters.`}));
+    $('results').className='cards';
+    $('results').innerHTML=scenes.map((scene,i)=>`<article class="scene"><div class="scene-top" aria-hidden="true"><div class="moon"></div><div class="horizon"></div><div class="figure"><div class="head"></div><div class="bodyline"></div><div class="arm left"></div><div class="arm"></div><div class="leg left"></div><div class="leg"></div></div></div><div class="scene-content"><div class="scene-title">${String(i+1).padStart(2,'0')} · ${esc(scene.title)}</div><p class="scene-narration">${esc(scene.narration)}</p><div class="prompt"><strong>Visual prompt</strong><br>${esc(scene.prompt)}</div></div></article>`).join('');
+    $('summary').textContent=`${scenes.length} scenes · ${aspect} · ${mood}`;
+    $('copy').disabled=$('download').disabled=false; $('status').textContent='Storyboard ready. Adjust your story or settings and generate again.';
+  }
+  function textExport(){return `STICKFRAME STORYBOARD\nFormat: ${$('aspect').value}\nMood: ${$('style').value}\n\n`+scenes.map((s,i)=>`SCENE ${i+1}: ${s.title}\nNarration: ${s.narration}\nVisual prompt: ${s.prompt}`).join('\n\n');}
+  $('generate').addEventListener('click',render);
+  $('example').addEventListener('click',()=>{$('story').value=example;$('status').textContent='Example loaded. Generate whenever you are ready.'});
+  $('copy').addEventListener('click',async()=>{try{await navigator.clipboard.writeText(textExport());$('status').textContent='Storyboard copied to clipboard.'}catch{$('status').textContent='Clipboard unavailable. Use Download .txt instead.'}});
+  $('download').addEventListener('click',()=>{const blob=new Blob([textExport()],{type:'text/plain;charset=utf-8'});const url=URL.createObjectURL(blob);const a=document.createElement('a');a.href=url;a.download='stickframe-storyboard.txt';a.click();URL.revokeObjectURL(url)});
+  render();
+})();
+</script>
+</body>
+</html>
